@@ -50,3 +50,8 @@ def test_align_series_without_common_dates_is_empty():
 def test_get_observation_count():
     rows = [row("2024-01-01", 100), row("2024-01-02", 105)]
     assert get_observation_count(rows) == 2
+
+
+def test_calculate_period_return_empty_raises():
+    with pytest.raises(ValueError):
+        calculate_period_return([])
