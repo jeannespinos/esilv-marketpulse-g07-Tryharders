@@ -82,7 +82,7 @@ def build_market_snapshot():
     benchmark_base = calculate_base_100(aligned_benchmark)
 
     snapshot = {}
-    snapshot["provider"] = PROVIDER_LABEL
+    snapshot["provider"] = PROVIDER_LABEL + " - " + ACCESS_MODE
     snapshot["access_mode"] = ACCESS_MODE
     snapshot["lookback"] = LOOKBACK_LABEL
     snapshot["interval"] = INTERVAL_LABEL
