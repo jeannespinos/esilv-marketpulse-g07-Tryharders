@@ -1,11 +1,14 @@
-# MarketPulse - Team Tryharders (G07)
+﻿# MarketPulse - Team Tryharders (G07)
 
-MarketPulse is our team project for the ESILV A4 module **Python, Git, Linux**.
+[![Course: MESIFI472326](https://img.shields.io/badge/course-MESIFI472326-1f6feb.svg)](#)
+[![ESILV A4](https://img.shields.io/badge/ESILV-A4-111827.svg)](#)
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB.svg)](https://www.python.org/)
 
-It compares one financial instrument with its benchmark over the same period,
-and shows the result in the terminal and in a Dash dashboard.
+**MarketPulse** compares one instrument with its benchmark over a fixed window and exposes the same result in the terminal and in a Dash dashboard.
 
-## What it does
+Module: ESILV A4 - Python, Git, Linux (MESIFI472326) - TD group G07.
+
+## Market configuration
 
 | Item | Value |
 |---|---|
@@ -13,23 +16,18 @@ and shows the result in the terminal and in a Dash dashboard.
 | Benchmark | SP500 - S&P 500 |
 | Lookback | 1 month |
 | Interval | Daily |
-| Provider used | Bloomberg stage - APPROVED_SAMPLE |
+| Provider | Bloomberg stage |
+| Access mode | `APPROVED_SAMPLE` |
 
-Calculated results:
+## Provider and environment constraint
 
-- period return of the instrument and of the benchmark
-- relative performance (instrument minus benchmark, in percentage points)
-- base-100 series for both
+The final run uses the **Bloomberg stage in `APPROVED_SAMPLE` mode**.
+Prices are read from the instructor-approved sample file
+`data/sample/bloomberg_reference_sample.json`. This is **not** a live Bloomberg connection:
+no Bloomberg Terminal, licence or `blpapi` package is required.
 
-## Provider and access mode
-
-The final run uses **Bloomberg stage - APPROVED_SAMPLE**.
-
-- Data comes from `data/sample/bloomberg_reference_sample.json`.
-- This is an instructor-approved sample file, not a live Bloomberg connection.
-- **Live Bloomberg connectivity is not demonstrated.**
-
-The project also contains a Yahoo Finance provider (`src/providers/yahoo_provider.py`, TD08).
+A Yahoo Finance provider (`src/providers/yahoo_provider.py`, via `yfinance`) is also present
+from TD08. It needs internet access, but it is not used by the final run.
 
 ## Installation
 
@@ -41,9 +39,9 @@ cd esilv-marketpulse-g07-Tryharders
 python -m pip install -r requirements.txt
 ```
 
-## Run
+Run every command **from the repository root**: the data paths are relative to it.
 
-Always run the commands from the root of the repository.
+## Run
 
 Terminal:
 
@@ -57,34 +55,34 @@ Dashboard:
 python src/dashboard.py
 ```
 
-Then open http://127.0.0.1:8050/ in a browser. Press Ctrl+C to stop it.
+Then open http://127.0.0.1:8050 in a browser. Stop the server with `Ctrl+C`.
 
-## Project structure
+## Architecture
 
 ```text
-src/
-├── main.py              # build_market_snapshot() + terminal output
-├── analytics.py         # alignment, period return, base 100, relative performance
-├── dashboard.py         # Dash presentation only
-└── providers/
-    ├── yahoo_provider.py
-    └── bloomberg_provider.py
-data/sample/             # local and approved sample data
-docs/                    # Bloomberg field mapping (TD09)
+src/providers/bloomberg_provider.py  -> loads and normalizes the series (canonical rows)
+src/analytics.py                     -> alignment, period return, relative performance, base 100
+src/main.py                          -> build_market_snapshot(...) + terminal output
+src/dashboard.py                     -> Dash view, consumes build_market_snapshot(...)
 ```
 
-## Environment constraints
-
-- Run from the repository root, otherwise the data files are not found.
-- Internet is needed to install the dependencies.
-- No Bloomberg terminal or credential is needed (APPROVED_SAMPLE mode).
-- No secret or password is stored in this repository.
-
-## Evidence
-
-- Checkpoints: `evidence/`
-- Lab reports of each team member: `RenduTP/`
+The dashboard does not fetch prices or compute analytics itself. It only displays the shared snapshot.
 
 ## Team
 
-See `TEAM.md`.
+See [TEAM.md](TEAM.md).
+
+| GitHub |
+|---|
+| @ecetere |
+| @jeannespinos |
+| @mlemiere |
+| @LeoBch55 |
+
+## Evidence
+
+Individual checkpoint evidence is stored under:
+
+```text
+evidence/checkpoint-c/<github-username>/
+```
