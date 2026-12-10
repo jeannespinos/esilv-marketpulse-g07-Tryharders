@@ -46,6 +46,7 @@ def test_align_series_without_common_dates_is_empty():
     benchmark = [row("2026-09-05", 3.0, "SP500")]
     assert align_series(instrument, benchmark) == ([], [])
 
+
 def test_get_observation_count():
     rows = [row("2024-01-01", 100), row("2024-01-02", 105)]
     assert get_observation_count(rows) == 2
