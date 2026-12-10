@@ -1,5 +1,5 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -7,9 +7,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.yahoo_provider import fetch_yahoo_prices
 from providers.bloomberg_provider import ACCESS_MODE, fetch_bloomberg_prices
-
 
 DATA_DIR = Path("data/sample")
 
@@ -34,6 +32,7 @@ def get_first_close(prices):
 
 def get_last_close(prices):
     return float(prices[-1]["close"])
+
 
 def get_first_date(prices):
     return prices[0]["date"]
@@ -150,4 +149,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

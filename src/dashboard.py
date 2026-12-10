@@ -1,5 +1,5 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
 
@@ -69,7 +69,9 @@ figure.add_trace(
         x=[row["date"] for row in instrument_base_100],
         y=[row["value"] for row in instrument_base_100],
         mode="lines",
-        name=instrument["ticker"] if isinstance(instrument, dict) and "ticker" in instrument else str(instrument),
+        name=instrument["ticker"]
+        if isinstance(instrument, dict) and "ticker" in instrument
+        else str(instrument),
     )
 )
 figure.add_trace(
@@ -77,7 +79,9 @@ figure.add_trace(
         x=[row["date"] for row in benchmark_base_100],
         y=[row["value"] for row in benchmark_base_100],
         mode="lines",
-        name=benchmark["ticker"] if isinstance(benchmark, dict) and "ticker" in benchmark else str(benchmark),
+        name=benchmark["ticker"]
+        if isinstance(benchmark, dict) and "ticker" in benchmark
+        else str(benchmark),
     )
 )
 figure.update_layout(
