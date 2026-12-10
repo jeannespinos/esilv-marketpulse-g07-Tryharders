@@ -86,3 +86,6 @@ Individual checkpoint evidence is stored under:
 ```text
 evidence/checkpoint-c/<github-username>/
 ```
+## CI
+
+Every PR runs Ruff (lint) and pytest (test). Merging into main creates a version tag automatically (feat = minor, fix = patch).
