@@ -18,7 +18,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
-test:
+  test:
     needs: lint
     runs-on: ubuntu-latest
     steps:
