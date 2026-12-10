@@ -38,3 +38,7 @@ def calculate_base_100(prices):
         )
 
     return result
+
+def get_observation_count(rows):
+    """Return the number of observations in a series."""
+    return len(rows)
